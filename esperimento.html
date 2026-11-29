@@ -4,12 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KosmAI — La catena contro il lettore solo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%226.5%22 fill=%22%233ecf8e%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210%22 fill=%22none%22 stroke=%22%23f2c14e%22 stroke-width=%222.4%22/%3E%3C/svg%3E">
 <meta name="description" content="Generazioni di agenti AI scoprono una legge nascosta che un lettore solo, con lo stesso budget, non trova. Esperimento pre-registrato, dati scaricabili.">
 <link rel="stylesheet" href="sito/stile.css">
+<link rel="stylesheet" href="sito/kosmai.css">
 </head>
 <body>
+<header class="nav">
+  <a class="marchio" href="./"><svg class="segno" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="#3ecf8e"/><circle cx="12" cy="12" r="10" fill="none" stroke="#f2c14e" stroke-width="2.4"/></svg>KosmAI</a>
+  <nav aria-label="Sezioni"><a href="./">Universi vivi</a><a href="esperimenti.html">Dagli esperimenti</a><a href="esperimento.html" aria-current="page">I numeri</a></nav>
+</header>
 <header class="testa">
-  <p class="marchio">KosmAI</p>
   <h1 id="titolo">La catena contro il lettore solo</h1>
   <p id="domanda" class="domanda"></p>
   <p id="esito" class="esito"></p>
@@ -55,15 +60,15 @@
     <div id="prova-griglia" class="prova-griglia"></div>
   </section>
 
-  <section class="scheda">
-    <h2>Scheda dell'esperimento</h2>
+  <details class="scheda su-richiesta">
+    <summary>Scheda dell'esperimento, limiti e dati</summary>
     <dl id="scheda"></dl>
     <h3>Limiti</h3>
     <ul id="limiti"></ul>
     <h3>Dati</h3>
     <p>Ogni elemento di questa pagina viene da questi file, identici a quelli usati dal sito:</p>
     <ul id="download"></ul>
-  </section>
+  </details>
 </main>
 
 <footer class="piede">

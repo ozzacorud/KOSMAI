@@ -107,7 +107,7 @@
       s += `<text x="${x}" y="${y + r * 0.45 + 40}" text-anchor="middle" class="etichetta-sotto">${esc(sotto)}</text></g>`;
     });
     $("livello").innerHTML = `<h1>Spazio profondo</h1>
-      <p class="sotto">Ogni galassia è un universo con le sue regole. Dentro, ogni pianeta è una civiltà di agenti AI che si passa la conoscenza di generazione in generazione. Entra nella galassia accesa. Sotto, i bagliori veri: la conoscenza che passa da un universo all'altro.</p>
+      <p class="sotto">Ogni galassia è un esperimento vero, ogni pianeta una civiltà di agenti AI. Entra in quella accesa.</p>
       <svg viewBox="0 0 1200 ${stato.rete ? 1010 : 580}" role="group" aria-label="Galassie">${s}${stato.rete ? reteStatica() : ""}<g id="impulsi"></g></svg>
       <div id="scheda" class="scheda-galassia" hidden></div>`;
     if (stato.rete) { $("barra").max = stato.rete.istanze.length; if (stato.istanza > stato.rete.istanze.length) stato.istanza = 1; disegnaRete(); }
@@ -180,14 +180,14 @@
     if (imp) { imp.innerHTML = s; const svg = imp.ownerSVGElement; if (svg && svg.setCurrentTime) svg.setCurrentTime(0); }
     const conta = {}; ist.messaggi.forEach((m) => { conta[m.esito] = (conta[m.esito] || 0) + 1; });
     const g = R.gate;
-    $("pannelli").innerHTML = `
+    $("pannelli").innerHTML = `<details class="su-richiesta" style="grid-column:1/-1;padding:0"><summary>I numeri dei bagliori</summary><div class="pannelli" style="padding:0">
       <div class="pannello"><h2>Istanza ${stato.istanza}: i messaggi</h2>${Object.keys(ESITO).map((k) => `<div class="riga"><span><i class="pallino" style="background:${ESITO[k][0]}"></i>${ESITO[k][1]}</span><span>${conta[k] || 0}</span></div>`).join("")}</div>
       <div class="pannello"><h2>Perché serve il contratto</h2>
         <div class="riga"><span>Conoscenze false accettate senza controlli</span><span>${g.falsi_senza_contratto}</span></div>
         <div class="riga"><span>Conoscenze false accettate con il contratto</span><span>${g.falsi_con_contratto}</span></div>
         <div class="riga"><span>Messaggi manomessi rilevati</span><span>${g.manomessi_rilevati} su ${g.manomessi}</span></div>
         <div class="riga"><span>Accettati con provenienza ricostruibile</span><span>${g.provenienza_ok} su ${g.accettati}</span></div></div>
-      <div class="pannello"><h2>Come leggerlo</h2><p style="margin:0;font-size:14px;color:var(--tenue)">Ogni impulso è un messaggio vero: un universo manda ciò che ha scoperto a un altro, con regole uguali o diverse. Chi riceve non si fida: controlla l'integrità, se può usarlo e lo rimette alla prova nel proprio mondo. Solo allora si accende. Chi accetta può ripassarlo a un terzo universo (secondo salto). ${g.istanze} istanze, esperimento pre-registrato, ${g.superato ? "gate superato" : "gate non superato"}.</p></div>`;
+      <div class="pannello"><h2>Come leggerlo</h2><p style="margin:0;font-size:14px;color:var(--tenue)">Ogni impulso è un messaggio vero: un universo manda ciò che ha scoperto a un altro, con regole uguali o diverse. Chi riceve non si fida: controlla l'integrità, se può usarlo e lo rimette alla prova nel proprio mondo. Solo allora si accende. Chi accetta può ripassarlo a un terzo universo (secondo salto). ${g.istanze} istanze, esperimento pre-registrato, ${g.superato ? "gate superato" : "gate non superato"}.</p></div></div></details>`;
     aggiornaBarra();
   }
 

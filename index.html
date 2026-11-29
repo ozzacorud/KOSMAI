@@ -3,40 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KosmAI — Universi che si evolvono</title>
-<meta name="description" content="Galassie di universi, pianeti abitati da civiltà di agenti AI che si passano la conoscenza di generazione in generazione. Ogni dettaglio è un dato reale.">
-<link rel="stylesheet" href="sito/universi.css">
+<title>KosmAI — Universi vivi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%226.5%22 fill=%22%233ecf8e%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210%22 fill=%22none%22 stroke=%22%23f2c14e%22 stroke-width=%222.4%22/%3E%3C/svg%3E">
+<meta name="description" content="Cinque universi evolvono nel tuo browser. Perché alcuni scoprono le loro leggi e altri si fermano? Quattro regole, confermate dagli esperimenti di KosmAI: spegnine una e guarda.">
+<link rel="stylesheet" href="sito/vivo.css">
+<link rel="stylesheet" href="sito/kosmai.css">
 </head>
 <body>
-<header class="barra-alta">
-  <a class="marchio" href="./">KosmAI</a>
-  <nav id="briciole" class="briciole" aria-label="Dove sei"></nav>
-  <a class="link-esperimento" href="vivo.html">Universi vivi</a>
-  <a class="link-esperimento" href="esperimento.html">L'esperimento e i numeri</a>
+<header class="nav">
+  <a class="marchio" href="./"><svg class="segno" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="#3ecf8e"/><circle cx="12" cy="12" r="10" fill="none" stroke="#f2c14e" stroke-width="2.4"/></svg>KosmAI</a>
+  <nav aria-label="Sezioni"><a href="./" aria-current="page">Universi vivi</a><a href="esperimenti.html">Dagli esperimenti</a><a href="esperimento.html">I numeri</a></nav>
 </header>
+<main class="vivo">
+  <canvas id="tela" aria-label="Cinque galassie di universi che evolvono"></canvas>
 
-<main id="scena" class="scena" aria-live="polite">
-  <svg id="cielo" class="cielo" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Spazio profondo"></svg>
-  <section id="livello" class="livello"></section>
+  <header class="testa">
+    <h1>Perché alcuni mondi scoprono le loro leggi <br>e altri si fermano?</h1>
+    <p id="conta" class="conta" aria-live="polite"></p>
+  </header>
+
+  <nav class="regole" aria-label="Le quattro regole: tocca per spegnerle">
+    <button type="button" aria-pressed="true" data-regola="eredita">Eredità</button>
+    <button type="button" aria-pressed="true" data-regola="rotazione">Ambienti a turno</button>
+    <button type="button" aria-pressed="true" data-regola="tempo">Tempo libero</button>
+    <button type="button" aria-pressed="true" data-regola="scambio">Scambio fra universi</button>
+  </nav>
+  <p id="spiega" class="spiega">Quattro regole, confermate dagli esperimenti. Tocca per spegnerne una.</p>
+
+  <button id="play" class="play" type="button" aria-label="Pausa">❚❚</button>
+  <button id="condividi" class="condividi" type="button" aria-label="Condividi questo universo">↗</button>
+  <a class="info" href="#dettagli" aria-label="Come funziona">?</a>
 </main>
 
-<section id="comandi" class="comandi" hidden>
-  <button id="play" type="button" aria-label="Riproduci">▶</button>
-  <input id="barra" type="range" min="1" max="40" value="1" aria-label="Generazione">
-  <output id="gen" for="barra"></output>
+<section id="dettagli" class="dettagli">
+  <h2>La domanda aperta</h2>
+  <p>Il nostro universo, quello vero, segue già queste regole? Per alcuni l'eredità c'è (scrittura, scuole, internet) ma
+    gli ambienti cambiano troppo poco; per altri cambiano fin troppo e manca il tempo libero. Le risposte difendibili sono
+    almeno due. Spegni le regole che secondo te ci mancano e <button type="button" class="link" data-condividi>condividi il tuo universo</button>:
+    il link porta con sé le tue regole e lo stesso cosmo.</p>
+
+  <h2>Come leggere</h2>
+  <p><i class="s-verde"></i>spicchio acceso: elemento capito · <i class="s-blu"></i>alone: elementi osservati ·
+    <i class="s-oro"></i>anello d'oro: legge trovata · <i class="s-grigio"></i>grigio: fermo da 5 generazioni ·
+    <i class="s-lampo"></i>bagliore: teoria da un'altra galassia, d'oro se viene presa.</p>
+
+  <h2>Le regole e gli esperimenti veri</h2>
+  <table>
+    <thead><tr><th>Regola</th><th>Cosa fa</th><th>Esperimento vero</th><th>Qui, con · senza</th></tr></thead>
+    <tbody>
+      <tr><td>Eredità</td><td>osservazioni e teoria passano alla generazione dopo</td><td>20/24 contro 0/24</td><td data-prova="eredita">–</td></tr>
+      <tr><td>Ambienti a turno</td><td>ogni 10 generazioni tutto l'universo vede elementi nuovi</td><td>27/40 contro 14/40</td><td data-prova="rotazione">–</td></tr>
+      <tr><td>Tempo libero</td><td>30% della vita alla sopravvivenza invece del 90%</td><td>13/40 contro 5/40</td><td data-prova="tempo">–</td></tr>
+      <tr><td>Scambio</td><td>teorie straniere adattate ai propri dati, più utili tra leggi della stessa forma</td><td>8/8 vicina, 4/8 forma diversa, 2/8 nessuna</td><td data-prova="scambio">–</td></tr>
+    </tbody>
+  </table>
+  <p><button id="prova" type="button" class="bottone">Mettile alla prova</button>
+    <span class="tenue">40 cosmi per regola, 80 generazioni, qui nel browser.</span></p>
+
+  <p class="tenue">Modello semplificato, senza AI: la legge di ogni universo è v(r) = 1 + ((a·r + b) mod m) sui 7 elementi,
+    la sua forma è il ciclo m. Le direzioni sono quelle confermate, i numeri no: quelli veri sono in
+    <a href="esperimento.html">l'esperimento e i numeri</a>. Codice: <a href="sito/motore-vivo.js">motore-vivo.js</a>,
+    verificato a ogni modifica.</p>
 </section>
-
-<section id="pannelli" class="pannelli" hidden></section>
-
-<footer class="legenda" id="legenda">
-  <span><i class="l-reg"></i>regione accesa: elemento capito</span>
-  <span><i class="l-buio"></i>regione buia: valenza diversa da quella vera</span>
-  <span><i class="l-luna"></i>luna: prevede l'elemento mai visto</span>
-  <span><i class="l-atm"></i>atmosfera: reazioni ereditate</span>
-  <span><i class="l-anello"></i>anelli: regola delle reazioni, tabella esatta</span>
-  <span><i class="l-oro"></i>anello d'oro: legge scoperta</span>
-  <span><i class="l-fermo"></i>grigio: fermo da 5 generazioni</span>
-</footer>
-<script src="sito/universi.js"></script>
+<script src="sito/motore-vivo.js"></script>
+<script src="sito/vivo.js"></script>
 </body>
 </html>
