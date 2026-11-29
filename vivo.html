@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KosmAI — Universi vivi</title>
+<meta name="description" content="Cinque universi evolvono nel tuo browser con le quattro regole scoperte dagli esperimenti di KosmAI: eredità, ambienti a turno, tempo libero, scambio di teorie adattate.">
+<link rel="stylesheet" href="sito/universi.css">
+<link rel="stylesheet" href="sito/vivo.css">
+</head>
+<body>
+<header class="barra-alta">
+  <a class="marchio" href="./">KosmAI</a>
+  <nav class="briciole" aria-label="Dove sei"><a href="./">Universi dagli esperimenti</a><span>›</span><span class="qui">Universi vivi</span></nav>
+  <a class="link-esperimento" href="esperimento.html">L'esperimento e i numeri</a>
+</header>
+
+<main class="livello">
+  <h1>Universi vivi</h1>
+  <p class="sotto">Cinque universi, sei civiltà ciascuno, evolvono adesso nel tuo browser. Ognuno ha una legge nascosta;
+    le civiltà la cercano con esperimenti e teorie, generazione dopo generazione. Seguono le quattro regole che gli
+    esperimenti hanno confermato: spegnine una e guarda cosa cambia.</p>
+
+  <div class="tela-box">
+    <canvas id="tela" width="1200" height="700" aria-label="Galassie di universi che evolvono"></canvas>
+  </div>
+
+  <section class="comandi" aria-label="Comandi">
+    <button id="play" type="button" aria-label="Pausa">❚❚</button>
+    <label class="velocita">Velocità <input id="velocita" type="range" min="1" max="10" value="4"></label>
+    <output id="gen"></output>
+    <button id="nuovo" type="button" class="bottone">Nuovi universi</button>
+  </section>
+
+  <section id="galassie" class="galassie" aria-live="polite"></section>
+
+  <h2>Le quattro regole</h2>
+  <p class="sotto">Ogni regola viene da un esperimento vero. Il pulsante «Mettila alla prova» fa evolvere 20 cosmi
+    con la regola e 20 senza, qui nel browser, e conta i pianeti che arrivano alla legge in 80 generazioni.</p>
+  <section class="regole">
+    <article class="regola">
+      <label class="interruttore"><input type="checkbox" id="r-eredita" checked> <b>1 · Eredità</b></label>
+      <p>Ogni generazione riceve le osservazioni e la teoria della precedente. Senza, ogni generazione riparte da zero.</p>
+      <p class="vero">Esperimento vero: con l'eredità giusta 20/24, con un'eredità placebo 0/24.</p>
+      <button type="button" class="bottone" data-prova="eredita">Mettila alla prova</button><output></output>
+    </article>
+    <article class="regola">
+      <label class="interruttore"><input type="checkbox" id="r-rotazione" checked> <b>2 · Ambienti a turno</b></label>
+      <p>Ogni 10 generazioni tutto l'universo vive in un ambiente nuovo e vede elementi diversi. Le teorie vengono messe alla prova.</p>
+      <p class="vero">Esperimento vero: cambio a turno 27/40 contro ambiente fisso 14/40.</p>
+      <button type="button" class="bottone" data-prova="rotazione">Mettila alla prova</button><output></output>
+    </article>
+    <article class="regola">
+      <label class="interruttore"><b>3 · Tempo libero</b> <span id="v-sopravvivenza">30%</span> alla sopravvivenza</label>
+      <input type="range" id="r-sopravvivenza" min="0" max="90" step="30" value="30" aria-label="Tempo alla sopravvivenza">
+      <p>La sopravvivenza si mangia una parte di ogni vita: resta meno tempo per esperimenti e teorie.</p>
+      <p class="vero">Esperimento vero: 30% alla sopravvivenza 13/40, 90% solo 5/40.</p>
+      <button type="button" class="bottone" data-prova="sopravvivenza">Mettila alla prova</button><output></output>
+    </article>
+    <article class="regola">
+      <label class="interruttore"><input type="checkbox" id="r-scambio" checked> <b>4 · Scambio fra universi</b></label>
+      <label class="interruttore piccolo"><input type="checkbox" id="r-adatta" checked> le teorie straniere vengono adattate</label>
+      <p>Ogni 10 generazioni ogni pianeta riceve una teoria da un'altra galassia (i bagliori). Serve se la adatta ai propri dati,
+        e serve di più fra leggi della stessa forma.</p>
+      <p class="vero">Esperimento vero: teoria vicina 8/8, stessa forma 7/8, forma diversa 4/8, nessuna 2/8. Presa così com'è: mai adottata.</p>
+      <button type="button" class="bottone" data-prova="scambio">Mettila alla prova</button><output></output>
+    </article>
+  </section>
+
+  <p class="nota">Cosa è vero e cosa no. Questo è un modello semplificato che gira senza AI: la legge di ogni universo è
+    v(r) = 1 + ((a·r + b) mod m) sui 7 elementi, e la sua «forma» è il ciclo m. Le direzioni delle quattro regole sono quelle
+    confermate; i numeri del modello non sono quelli degli esperimenti, che restano su
+    <a href="esperimento.html">l'esperimento e i numeri</a>. Il codice è
+    <a href="sito/motore-vivo.js">motore-vivo.js</a>, verificato a ogni modifica.</p>
+</main>
+
+<footer class="legenda">
+  <span><i class="l-reg"></i>spicchio acceso: elemento previsto giusto</span>
+  <span><i class="l-atm"></i>atmosfera: elementi osservati</span>
+  <span><i class="l-oro"></i>anello d'oro: legge trovata</span>
+  <span><i class="l-fermo"></i>grigio: fermo da 5 generazioni</span>
+  <span><i class="l-bagliore"></i>bagliore: teoria da un'altra galassia (oro se presa)</span>
+</footer>
+<script src="sito/motore-vivo.js"></script>
+<script src="sito/vivo.js"></script>
+</body>
+</html>
