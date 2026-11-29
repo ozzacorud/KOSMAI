@@ -1,0 +1,51 @@
+/* KosmAI — un solo stile per tutte le pagine (metodo "Fare tanto con poco").
+ * Meraviglia: scuri profondi, titoli grandi e sottili. 60-30-10: fondo scuro, testo chiaro, l'oro solo per
+ * la legge trovata e per l'azione principale. Si anima solo ciò che cambia stato. Caricato DOPO lo stile di pagina. */
+:root {
+  --bg: #02030a; --pannello: #0a0d1ccc; --bordo: #ffffff17; --testo: #e8e6f0; --tenue: #9aa0b8;
+  --oro: #f2c14e; --verde: #3ecf8e; --atm: #5aa0ff; --buio: #2a2140; --stella: #aab4ff; --linea: #33406e; --anello: #9fb0ff;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--testo); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--testo); text-decoration-color: #ffffff50; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--oro); }
+h1, .livello h1 { font-weight: 300; letter-spacing: -.01em; line-height: 1.15; }
+h2 { font-weight: 400; }
+
+/* una sola barra per tutte le pagine: marchio + tre voci */
+.nav { display: flex; align-items: center; gap: 8px 20px; flex-wrap: wrap; padding: 12px 16px; position: sticky; top: 0; z-index: 5;
+  background: #02030acc; backdrop-filter: blur(6px); border-bottom: 1px solid #ffffff10; }
+.nav .marchio { letter-spacing: .3em; text-transform: uppercase; font-size: 12px; color: var(--oro); text-decoration: none; margin: 0 auto 0 0; }
+.nav nav { display: flex; gap: 4px 18px; flex-wrap: wrap; }
+.nav nav a { color: var(--tenue); text-decoration: none; font-size: 14px; padding: 4px 0; border-bottom: 1px solid transparent; }
+.nav nav a:hover { color: var(--testo); }
+.nav nav a[aria-current="page"] { color: var(--testo); border-bottom-color: var(--oro); }
+
+/* dettaglio su richiesta */
+details.su-richiesta { max-width: 1200px; margin: 8px auto; padding: 0 16px; }
+details.su-richiesta > summary { cursor: pointer; color: var(--tenue); font-size: 14px; padding: 10px 0; list-style: none; }
+details.su-richiesta > summary::-webkit-details-marker { display: none; }
+details.su-richiesta > summary::before { content: "+ "; color: var(--oro); }
+details.su-richiesta[open] > summary::before { content: "− "; }
+details.su-richiesta > summary:hover { color: var(--testo); }
+
+/* il movimento serve solo a ciò che cambia: niente animazioni continue decorative */
+.filo, .filo-vero, .pulsa { animation: none !important; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
+
+/* il segno: un pianeta con l'anello d'oro, lo stesso ovunque (logo, favicon, legge trovata) */
+.segno { width: 16px; height: 16px; vertical-align: -3px; margin-right: 8px; }
+.nav .marchio { display: inline-flex; align-items: center; white-space: nowrap; margin: 0; }
+.nav .briciole { flex: 1; min-width: 0; }
+.nav > nav[aria-label="Sezioni"] { margin-left: auto; }
+@media (max-width: 640px) {
+  .nav { gap: 6px 14px; flex-wrap: nowrap; padding: 12px; }
+  .nav .marchio { font-size: 0; letter-spacing: 0; }
+  .nav .segno { width: 20px; height: 20px; margin: 0; }
+  .nav nav[aria-label="Sezioni"] { gap: 12px; flex-wrap: nowrap; }
+  .nav nav a { font-size: 13px; white-space: nowrap; }
+  .nav .briciole { display: none; }
+}
+/* l'oro resta della legge: la selezione usa il bianco */
+.chip[aria-pressed="true"] { border-color: var(--testo); color: var(--testo); }
+.esito { border-left-color: var(--testo); background: #ffffff08; }

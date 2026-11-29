@@ -13,7 +13,9 @@
   };
   const R = { eredita: true, rotazione: true, tempo: true, scambio: true };
   const regole = () => ({ eredita: R.eredita, rotazione: R.rotazione, sopravvivenza: R.tempo ? 0.3 : 0.9, scambio: R.scambio });
-  let W, H, k, POS, S, viste, seme = Date.now() % 100000, ultimo = 0, play = true, voli = [], stelle = [];
+  const h = new URLSearchParams(location.hash.slice(1));      // un universo condiviso: stesso seme, stesse regole
+  if (/^[01]{4}$/.test(h.get('r') || '')) ['eredita', 'rotazione', 'tempo', 'scambio'].forEach((x, i) => { R[x] = h.get('r')[i] === '1'; });
+  let W, H, k, POS, S, viste, seme = +h.get('s') || Date.now() % 100000, ultimo = 0, play = true, voli = [], stelle = [];
 
   function misura() {
     const d = devicePixelRatio || 1;
@@ -27,7 +29,7 @@
     stelle = Array.from({ length: 260 }, () => [r() * W, r() * H, r() * 1.3 + 0.2, r() * 0.6 + 0.2]);
   }
 
-  function nuovo() { S = K.crea(seme, regole()); viste = K.stato(S); voli = []; conta(); }
+  function nuovo() { S = K.crea(seme, regole()); S.seed = seme; viste = K.stato(S); voli = []; conta(); }
 
   function avanza(t) {
     K.passo(S); viste = K.stato(S);
@@ -113,6 +115,16 @@
     $('spiega').textContent = FRASI[r][R[r] ? 0 : 1] + ' Stessi universi, si riparte da zero.';
     nuovo();
   });
+  document.querySelectorAll('[data-regola]').forEach((b) => b.setAttribute('aria-pressed', R[b.dataset.regola]));
+  function condividi() {
+    const r = ['eredita', 'rotazione', 'tempo', 'scambio'].map((x) => (R[x] ? 1 : 0)).join('');
+    const url = location.href.split('#')[0] + `#s=${S.seed}&r=${r}`;
+    history.replaceState(null, '', url);
+    if (navigator.share) navigator.share({ title: 'KosmAI — il mio universo', url }).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => { $('spiega').textContent = 'Link copiato: porta con sé le tue regole e lo stesso cosmo.'; }, () => {});
+  }
+  $('condividi').onclick = condividi;
+  document.querySelectorAll('[data-condividi]').forEach((b) => (b.onclick = condividi));
   $('play').onclick = () => { play = !play; $('play').textContent = play ? '❚❚' : '▶'; $('play').ariaLabel = play ? 'Pausa' : 'Riproduci'; };
 
   const SEMI = Array.from({ length: 20 }, (_, i) => 9000 + i);
